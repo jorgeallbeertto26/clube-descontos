@@ -434,42 +434,145 @@ footer a{color:var(--amarelo)}
   }
 })();
 </script>
-<!-- ===== 12.12 2026 (início) =====
-     Campanha 12.12 (12/12/2026). Antes de 13/12 00:00 (Brasília) a página mostra o tema 12.12;
-     depois disso o script não roda e o site volta sozinho ao visual normal. Para tirar antes, é só apagar o bloco.
+<!-- ===== NATAL 2026 (início) =====
+     Tema de Natal. Roda até 26/12/2026 00:00 (Brasília); depois disso o script não roda
+     e o site volta sozinho ao visual normal. Para tirar antes, é só apagar o bloco.
      Não mexe no pixel, no contador nem no link do grupo. -->
 <script>
 (function () {
-  var alvo = Date.UTC(2026, 11, 12, 3), fim = Date.UTC(2026, 11, 13, 3);
-  if (Date.now() >= fim) return;
-  var st = document.createElement("style"); st.textContent = '<style>\nbody { background: #0d0d0d; color: #fff; }\n.letreiro { background: var(--vermelho); color: #fff; }\n.insta { border-color: #fff; }\n.marca b { background: var(--amarelo); color: var(--tinta); }\n.selo { background: var(--vermelho); }\nh1 .destaque { background: var(--amarelo); color: var(--tinta); }\n.cta { background: var(--amarelo); color: var(--tinta); }\n.cta:hover { background: #ffe066; }\n.cta:focus-visible { outline-color: var(--amarelo); }\n.celular { box-shadow: 14px 14px 0 var(--amarelo); }\n.etiqueta { border-color: var(--amarelo); box-shadow: 5px 5px 0 var(--amarelo); }\n.etiqueta.cheio { color: var(--tinta); }\n.msg { color: var(--tinta); }\n.faixa-escura { background: #1a1a1a; border-top: 4px solid var(--amarelo); border-bottom: 4px solid var(--amarelo); }\n.regra { color: var(--tinta); box-shadow: 6px 6px 0 var(--amarelo); }\n.final h2 .sub { text-decoration-color: var(--amarelo); }\n.barra { background: rgba(13, 13, 13, 0.94); border-top-color: var(--amarelo); }\n.barra a { background: var(--amarelo); color: var(--tinta); }\n.ml-copiar { background: var(--amarelo); color: var(--tinta); }\n.dd-contagem { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-family: var(--display); font-weight: 800; }\n.dd-contagem .rot { width: 100%; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amarelo); }\n.dd-contagem .cx { background: #fff; color: var(--tinta); border-radius: 12px; padding: 8px 12px; min-width: 64px; text-align: center; font-size: 28px; line-height: 1; }\n.dd-contagem .cx small { display: block; margin-top: 4px; font-family: var(--texto); font-size: 11px; font-weight: 700; text-transform: uppercase; }\n</style>'.replace(/<\/?style>/g, ""); document.head.appendChild(st);
+  var fim = Date.UTC(2026, 11, 26, 3);
+  if (Date.now() >= fim || document.documentElement.className.indexOf("ml") > -1) return;
+  var css = [
+    ":root{--nv:#B3122A;--nv2:#7E0A1C;--nvd:#0B6B35;--nvd2:#064A24;--ouro:#FFC83D}",
+    "body{background:linear-gradient(180deg,var(--nv) 0%,var(--nv2) 100%) fixed;color:#fff}",
+    ".letreiro{background:var(--nvd);color:var(--ouro)}",
+    ".insta{border-color:#fff;color:#fff}",
+    ".marca{color:#fff;position:relative}",
+    ".marca b{background:var(--ouro);color:#111}",
+    ".selo{background:var(--nvd);color:#fff}",
+    ".selo .ponto{background:var(--ouro)}",
+    "h1 .destaque{background:var(--ouro);color:#111}",
+    ".lead strong{color:var(--ouro)}",
+    ".cta{background:var(--ouro);color:#111;box-shadow:0 0 0 0 rgba(255,200,61,.6)}",
+    ".cta:hover{background:#FFD866}",
+    ".cta svg path{stroke:#0B6B35}",
+    ".garantias,.como{color:#fff}",
+    ".celular{box-shadow:14px 14px 0 var(--ouro)}",
+    ".etiqueta{border-color:#111;color:#111}",
+    ".etiqueta.corre{background:var(--nvd);color:#fff}",
+    ".msg{color:#111}",
+    ".nv-ico{width:52px;height:52px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}",
+    ".nv-ico.r{background:#FDE2E4}.nv-ico.v{background:#DCF5E6}.nv-ico.d{background:#FFF1CC}",
+    ".msg .cat{color:#0B6B35}",
+    ".msg .loja{color:#B3122A;font-weight:700}",
+    ".conversa{gap:9px;overflow:hidden}",
+    ".msg:nth-child(6){animation-delay:5.2s}",
+    ".tela-cta{background:var(--nv);color:#fff}",
+    ".faixa-escura{background:linear-gradient(180deg,var(--nvd) 0%,var(--nvd2) 100%);border-top:6px solid var(--ouro);border-bottom:6px solid var(--ouro)}",
+    ".faixa-escura .rotulo{color:var(--ouro)}",
+    ".faixa-escura p{color:#E7F5EC}",
+    ".passos li{background:rgba(0,0,0,.22);border-color:rgba(255,200,61,.45)}",
+    ".passos .num{background:var(--ouro)}",
+    ".regra{color:#111;box-shadow:6px 6px 0 var(--ouro);border-color:#111}",
+    ".final h2 .sub{text-decoration-color:var(--ouro)}",
+    ".final p{color:#fff}",
+    ".barra{background:rgba(6,74,36,.95);border-top-color:var(--ouro)}",
+    ".barra a{background:var(--ouro);color:#111}",
+    ".barra .ponto{background:var(--nv)}",
+    "footer{background:#3A0410}",
+    "footer a{color:var(--ouro)}",
+    /* neve */
+    ".nv-neve{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}",
+    ".nv-neve i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:nvcai linear infinite}",
+    "@keyframes nvcai{to{transform:translate3d(var(--dx),110vh,0)}}",
+    /* luzes */
+    ".nv-luzes{display:flex;justify-content:space-around;height:26px;overflow:hidden;background:linear-gradient(#0000 9px,#1d1d1d 9px,#1d1d1d 11px,#0000 11px)}",
+    ".nv-luzes i{width:12px;height:18px;margin-top:8px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:nvpisca 1.4s ease-in-out infinite}",
+    "@keyframes nvpisca{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.35;filter:none}}",
+    /* gorro */
+    ".nv-gorro{position:absolute;left:-16px;top:-22px;width:40px;transform:rotate(-18deg)}",
+    "h1{position:relative}",
+    ".nv-gorro-h1{position:absolute;left:-18px;top:-34px;width:62px;transform:rotate(-16deg);animation:nvbalanca 2.4s ease-in-out infinite}",
+    "@keyframes nvbalanca{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-8deg) translateY(-3px)}}",
+    /* presentes */
+    ".nv-presentes{display:flex;justify-content:center;gap:14px;margin-top:22px}",
+    ".nv-presentes svg{animation:nvpula 1.8s ease-in-out infinite}",
+    ".nv-presentes svg:nth-child(2){animation-delay:.3s}.nv-presentes svg:nth-child(3){animation-delay:.6s}",
+    "@keyframes nvpula{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(-4deg)}60%{transform:translateY(0)}}",
+    /* árvore */
+    ".nv-arvore{width:150px;height:auto}",
+    ".nv-arvore .bola{animation:nvpisca 1.2s ease-in-out infinite}",
+    ".nv-arvore .bola:nth-of-type(2n){animation-delay:.4s}.nv-arvore .bola:nth-of-type(3n){animation-delay:.8s}",
+    ".nv-arvore .estrela{transform-origin:75px 22px;animation:nvestrela 1.6s ease-in-out infinite}",
+    "@keyframes nvestrela{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}",
+    "@media (max-width:520px){.nv-gorro-h1{width:48px;left:-10px;top:-28px}}",
+    "@media (prefers-reduced-motion:reduce){.nv-neve{display:none}.nv-luzes i,.nv-presentes svg,.nv-arvore .bola,.nv-arvore .estrela,.nv-gorro-h1{animation:none}}"
+  ].join("\n");
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+  var GORRO = '<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M8 62 C20 22 52 2 88 26 L72 44 C60 34 44 36 34 62 Z" fill="#E11D2E" stroke="#5A0010" stroke-width="3"/><rect x="2" y="56" width="62" height="18" rx="9" fill="#fff" stroke="#ddd" stroke-width="2"/><circle cx="86" cy="30" r="10" fill="#fff" stroke="#ddd" stroke-width="2"/></svg>';
+  function presente(c1, c2, w) {
+    return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="24" width="52" height="36" rx="4" fill="' + c1 + '"/><rect x="2" y="16" width="60" height="12" rx="3" fill="' + c1 + '" stroke="rgba(0,0,0,.15)"/><rect x="28" y="16" width="8" height="44" fill="' + c2 + '"/><path d="M32 16 C22 2 10 8 18 16 Z M32 16 C42 2 54 8 46 16 Z" fill="' + c2 + '"/></svg>';
+  }
+  var ARVORE = '<svg class="nv-arvore" viewBox="0 0 150 190" aria-hidden="true">' +
+    '<rect x="64" y="160" width="22" height="26" rx="3" fill="#7A4A1E"/>' +
+    '<polygon points="75,30 120,95 30,95" fill="#169A4C"/><polygon points="75,60 132,135 18,135" fill="#12863F"/><polygon points="75,95 142,168 8,168" fill="#0E7335"/>' +
+    '<circle class="bola" cx="62" cy="80" r="6" fill="#FFC83D"/><circle class="bola" cx="92" cy="88" r="6" fill="#E11D2E"/><circle class="bola" cx="48" cy="120" r="6" fill="#3B82F6"/>' +
+    '<circle class="bola" cx="98" cy="122" r="6" fill="#FFC83D"/><circle class="bola" cx="76" cy="112" r="6" fill="#fff"/><circle class="bola" cx="34" cy="156" r="6" fill="#E11D2E"/>' +
+    '<circle class="bola" cx="70" cy="150" r="6" fill="#FFC83D"/><circle class="bola" cx="112" cy="156" r="6" fill="#3B82F6"/>' +
+    '<polygon class="estrela" points="75,6 81,19 95,20 84,29 88,43 75,35 62,43 66,29 55,20 69,19" fill="#FFC83D" stroke="#B8860B" stroke-width="1.5"/></svg>';
+
   document.addEventListener("DOMContentLoaded", function () {
     var $ = function (s) { return document.querySelector(s); };
-    document.title = "12.12 · Descontos VIP Diário";
-    var cor = document.querySelector('meta[name="theme-color"]'); if (cor) cor.content = "#0d0d0d";
+    document.title = "Achados de Natal · Descontos VIP Diário";
+    var cor = document.querySelector('meta[name="theme-color"]'); if (cor) cor.content = "#B3122A";
+
     var t = $(".letreiro .trilho");
-    if (t) { var b = "<span>12.12 é dia de oferta</span><span>✦</span><span>Os achados chegam primeiro no grupo</span><span>✦</span><span>Grátis, sem spam</span><span>✦</span><span>Só o Jota posta</span><span>✦</span>"; t.innerHTML = b + b; }
-    var s = $(".hero .selo"); if (s) s.innerHTML = '<span class="ponto"></span>12.12 · 12 de dezembro';
-    var h = $(".hero h1"); if (h) h.innerHTML = '12.12: os achados chegam <span class="destaque ginga">primeiro.</span>';
-    var l = $(".hero .lead"); if (l) l.innerHTML = "No 12.12 as melhores ofertas duram pouco. O Jota confere os preços e manda direto no seu WhatsApp. <strong>No grupo, você vê primeiro.</strong>";
-    var e = $(".etiqueta.corre"); if (e) e.textContent = "12.12";
-    var a = $(".conversa .aviso"); if (a) a.textContent = "exemplos que caíram no grupo";
-    var f = $(".final h2"); if (f) f.innerHTML = 'Entra agora e pega o 12.12 desde o <span class="sub ginga">primeiro achado.</span>';
-    var c = document.createElement("div"); c.className = "dd-contagem";
-    var cb = $(".hero .cta-bloco"); if (cb) cb.parentNode.insertBefore(c, cb);
-    function cx(n, r) { return '<div class="cx">' + (n < 10 ? "0" : "") + n + "<small>" + r + "</small></div>"; }
-    function tick() {
-      var agora = Date.now(), d = alvo - agora;
-      if (agora >= fim) { c.hidden = true; return; }
-      if (d <= 0) { c.innerHTML = '<span class="rot">O 12.12 começou! Os achados estão caindo no grupo agora</span>'; return; }
-      c.innerHTML = '<span class="rot">Faltam para o 12.12</span>' +
-        cx(Math.floor(d / 864e5), "dias") + cx(Math.floor(d / 36e5) % 24, "horas") +
-        cx(Math.floor(d / 6e4) % 60, "min") + cx(Math.floor(d / 1e3) % 60, "seg");
+    if (t) { var b = "<span>Presente bom e barato acaba rápido</span><span>✦</span><span>Achados de Natal no seu WhatsApp</span><span>✦</span><span>Grátis, sem spam</span><span>✦</span><span>Só o Jota posta</span><span>✦</span>"; t.innerHTML = b + b; }
+
+    var let_ = $(".letreiro");
+    if (let_) {
+      var lz = document.createElement("div"); lz.className = "nv-luzes"; lz.setAttribute("aria-hidden", "true");
+      var cores = ["#FF3B3B", "#FFC83D", "#3DDC84", "#4DA3FF", "#FF7AD9"], h = "";
+      for (var k = 0; k < 24; k++) h += '<i style="background:' + cores[k % 5] + ';color:' + cores[k % 5] + ';animation-delay:' + ((k % 3) * 0.45) + 's"></i>';
+      lz.innerHTML = h; let_.parentNode.insertBefore(lz, let_.nextSibling);
     }
-    tick(); setInterval(tick, 1000);
+
+    var m = $(".marca"); if (m) m.insertAdjacentHTML("afterbegin", '<span class="nv-gorro">' + GORRO + '</span>');
+    var s = $(".hero .selo"); if (s) s.innerHTML = '<span class="ponto"></span>Achados de Natal no WhatsApp';
+    var h1 = $(".hero h1"); if (h1) h1.innerHTML = '<span class="nv-gorro-h1">' + GORRO + '</span>Presente bom e barato acaba <span class="destaque ginga">rápido.</span>';
+    var l = $(".hero .lead"); if (l) l.innerHTML = "Neste Natal, o Jota garimpa presentes no Mercado Livre e na Shopee e manda direto no seu WhatsApp. <strong>No grupo, os achados chegam primeiro.</strong>";
+    var e = $(".etiqueta.corre"); if (e) e.textContent = "acaba rápido!";
+
+    var cv = $(".conversa");
+    if (cv) {
+      var itens = [["Fone Bluetooth", "r", "#E11D2E", "#FFC83D"], ["Brinquedo pet", "v", "#0B8F45", "#FFC83D"], ["Garrafa térmica", "d", "#FFB703", "#E11D2E"], ["Kit de beleza", "r", "#E11D2E", "#fff"], ["Carteira", "v", "#0B8F45", "#E11D2E"]];
+      var hh = '<div class="aviso">achados de Natal no grupo</div>';
+      for (var j = 0; j < itens.length; j++) {
+        var it = itens[j];
+        hh += '<div class="msg"><span class="nv-ico ' + it[1] + '">' + presente(it[2], it[3], 34) + '</span><div><span class="cat">Achado de Natal</span><strong>' + it[0] + '</strong><span class="loja">preço e link no grupo</span></div></div>';
+      }
+      cv.innerHTML = hh;
+    }
+
+    var ca = $(".celular-area");
+    if (ca) { var pr = document.createElement("div"); pr.className = "nv-presentes"; pr.innerHTML = presente("#E11D2E", "#FFC83D", 58) + presente("#FFC83D", "#E11D2E", 64) + presente("#0B8F45", "#FFC83D", 58); ca.appendChild(pr); }
+
+    var fin = $(".final h2");
+    if (fin) { fin.insertAdjacentHTML("beforebegin", ARVORE); fin.innerHTML = 'Entra agora e pega os presentes desde o <span class="sub ginga">primeiro achado.</span>'; }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var nv = document.createElement("div"); nv.className = "nv-neve"; nv.setAttribute("aria-hidden", "true");
+      var fl = "";
+      for (var n = 0; n < 45; n++) {
+        var sz = 3 + Math.random() * 5, dur = 7 + Math.random() * 9;
+        fl += '<i style="left:' + (Math.random() * 100) + '%;width:' + sz + 'px;height:' + sz + 'px;--dx:' + (Math.random() * 60 - 30) + 'px;animation-duration:' + dur + 's;animation-delay:-' + (Math.random() * dur) + 's"></i>';
+      }
+      nv.innerHTML = fl; document.body.appendChild(nv);
+    }
   });
 })();
 </script>
-<!-- ===== 12.12 2026 (fim) ===== -->
+<!-- ===== NATAL 2026 (fim) ===== -->
 </body>
 </html>
